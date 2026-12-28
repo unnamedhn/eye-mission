@@ -1,18 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/><meta name="theme-color" content="#030c14"/><title>Operation: Blink</title>  <script type="module" crossorigin src="./assets/index-B5WQtJoz.js"></script>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#030c14"><title>Operation: Blink</title>  <script type="module" crossorigin src="./assets/index-l2sO1LCg.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-Cz8lXDLy.js">
   <link rel="modulepreload" crossorigin href="./assets/vision-ZoKhRtNP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DDflCsEH.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-ClsfgflV.css">
 </head><body>
 <div id="app">
-<canvas id="world" aria-label="Holographic city game"></canvas><div class="vignette"></div>
-<header><div class="brand"><div class="mark">◎</div><div>OPERATION<span>BLINK</span></div></div><div id="status" role="status"><i></i><span>STANDBY</span></div><button id="restart" hidden aria-label="Return to menu">×</button></header>
-<div id="hud" hidden><div class="stat"><label>SCORE</label><strong id="score">0000</strong></div><div class="progress"><div><span id="time">1:03</span></div><div class="track"><div id="bar"></div></div></div><div class="stat right"><label>COMBO</label><strong id="combo">0×</strong></div></div>
+<canvas id="world" aria-label="Two-lane holographic course"></canvas><div class="vignette"></div>
+<header><div class="brand"><div class="mark">◎</div><div>OPERATION<span>BLINK</span></div></div><div id="status" role="status">ENDLESS</div><button id="pause" hidden aria-label="Pause">Ⅱ</button></header>
+<div id="hud" hidden><div class="stat"><label>SCORE</label><strong id="score">0000</strong></div><div class="progress"><div id="lives"></div><div class="track"><div id="bar"></div></div></div><div class="stat right"><label>COMBO</label><strong id="combo">0×</strong></div></div>
 <div id="feedback" aria-live="polite"></div>
 <div id="controls" hidden><div class="eye-block left"><button class="eye" id="leftEye" aria-label="Left eye"><span class="eye-shape"><i></i></span></button><span>LEFT</span></div><div class="eye-block right"><button class="eye" id="rightEye" aria-label="Right eye"><span class="eye-shape"><i></i></span></button><span>RIGHT</span></div></div>
-<div class="camera" id="camera" hidden><video id="video" autoplay muted playsinline></video><span id="cameraStatus">CAMERA</span></div>
-<main id="menu" class="panel"><div class="eyebrow"><span></span> EYES ONLY</div><h1>OPERATION<br/><em>BLINK</em></h1><p>Wink the matching eye when the signal reaches the glowing line.</p><div class="levels"><button class="level selected" data-level="0" aria-pressed="true"><span>Normal<small>Infiltration</small></span></button><button class="level" data-level="1" aria-pressed="false"><span>Hard<small>Extraction</small></span></button></div><button id="start" class="primary" disabled>LOADING AUDIO…</button><button id="touch" class="secondary" disabled>Play with touch</button><p class="privacy" id="audioStatus">Preparing mission soundtrack…</p></main>
-<main id="calibrate" class="panel compact" hidden><div class="eyebrow">TRACKING SETUP</div><h2 id="calTitle">Preparing camera…</h2><p id="calText">Allow camera access to continue.</p><div class="cal-progress"><i id="calBar"></i></div><button id="ready" class="primary" hidden>START MISSION</button><button id="cancel" class="secondary">Back</button><button id="calTouch" class="secondary" hidden>Play with touch</button></main>
+<main id="menu" class="panel"><div class="eyebrow"><span></span> ENDLESS MISSION</div><h1>OPERATION<br><em>BLINK</em></h1><p>Wink the matching eye as each signal hits the line. Every loop gets harder. Five misses end the run.</p><div class="levels"><button class="level selected" data-level="0" aria-pressed="true"><span>Normal</span></button><button class="level" data-level="1" aria-pressed="false"><span>Hard</span></button></div><button id="start" class="primary" disabled>LOADING AUDIO…</button><button id="touch" class="secondary" disabled>Play with touch</button><p class="privacy" id="audioStatus">Preparing soundtrack…</p></main>
+<main id="setup" class="panel compact" hidden>
+<div id="steps"></div><h2 id="title" aria-live="polite"></h2>
+<div id="view"><video id="video" autoplay muted playsinline></video><div id="oval"></div><div id="guide"><b>LEFT</b><b>RIGHT</b></div></div>
+<p id="help"></p><div class="cal-progress"><i id="calBar"></i></div>
+<button id="go" class="primary" hidden>Start mission</button>
+<button id="again" class="secondary" hidden>Recalibrate</button>
+<button id="instead" class="secondary">Play with touch</button>
+<button id="back" class="quiet">Back to menu</button></main>
 <div id="countdown" hidden>3</div>
-<main id="result" class="panel compact" hidden><div class="eyebrow">MISSION REPORT</div><h2>Mission complete.</h2><strong id="finalScore">0000</strong><div class="results"><div><label>ACCURACY</label><b id="accuracy">0%</b></div><div><label>BEST COMBO</label><b id="bestCombo">0</b></div></div><button id="replay" class="primary">PLAY AGAIN</button><button id="return" class="secondary">Choose mission</button></main>
+<main id="result" class="panel compact" hidden><div class="eyebrow" id="summary">MISSION REPORT</div><h2>Run complete</h2><strong id="finalScore">0000</strong><div class="results"><div><label>ACCURACY</label><b id="accuracy">0%</b></div><div><label>BEST COMBO</label><b id="bestCombo">0</b></div></div><button id="replay" class="primary">PLAY AGAIN</button><button id="return" class="secondary">New player</button></main>
 <footer><span id="hint"></span></footer>
 </div></body></html>
